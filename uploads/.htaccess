@@ -1,0 +1,16 @@
+# 禁止目录列表浏览
+Options -Indexes
+
+# 只允许访问图片文件，禁止脚本执行
+<FilesMatch ".*">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+</FilesMatch>
+
+# 阻止 PHP 文件执行
+<FilesMatch "\.(php|phtml|phar|inc)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>

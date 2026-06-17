@@ -1,0 +1,1264 @@
+/*
+ * ============================================================
+ * 文件名: style.css
+ * 功能描述: 全局样式表
+ *   定义个人简介展示网站的全部样式，包含：
+ *   - CSS 自定义属性（设计令牌/Design Tokens）
+ *   - 基础重置与排版
+ *   - 导航栏
+ *   - 登录/注册表单
+ *   - 个人简介卡片式布局
+ *   - 管理员控制面板
+ *   - 响应式媒体查询
+ *
+ * 设计风格: 沉稳、简洁、专业 —— 适合向HR展示
+ * 色彩方案: 深海军蓝(主色) + 白色卡片 + 浅灰背景 + 蓝色点缀
+ *
+ * CSS 知识点（对应课程第2讲）:
+ *   - 选择器优先级: !important > 行内(1000) > ID(100) > 类(10) > 标签(1)
+ *   - 盒子模型: content → padding → border → margin
+ *   - 后代选择器(空格) vs 子代选择器(>)
+ * ============================================================
+ */
+
+/* ===== 1. CSS 自定义属性（设计令牌） ===== */
+:root {
+    /* 主色调 */
+    --color-primary: #2c3e50;      /* 深海军蓝 — 导航栏、页脚背景 */
+    --color-primary-light: #34495e; /* 稍亮的蓝灰 — 悬停状态 */
+    --color-accent: #3498db;       /* 蓝色点缀 — 链接、按钮、标签 */
+    --color-accent-hover: #2980b9; /* 深蓝 — 按钮悬停 */
+
+    /* 中性色 */
+    --color-bg: #ecf0f1;           /* 浅灰背景 — 页面底色 */
+    --color-white: #ffffff;        /* 白色 — 卡片背景 */
+    --color-text: #2c3e50;         /* 主文字色 — 深灰蓝 */
+    --color-text-light: #7f8c8d;   /* 辅助文字色 — 灰 */
+    --color-border: #dcdde1;       /* 边框色 — 浅灰 */
+
+    /* 功能色 */
+    --color-success: #27ae60;      /* 绿色 — 成功状态 */
+    --color-error: #e74c3c;        /* 红色 — 错误状态 */
+    --color-warning: #f39c12;      /* 橙色 — 警告状态 */
+    --color-info: #3498db;         /* 蓝色 — 信息提示 */
+
+    /* 排版 */
+    --font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-size-base: 16px;
+    --font-size-sm: 14px;
+    --font-size-lg: 18px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 32px;
+
+    /* 间距 */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    /* 布局 */
+    --max-width: 900px;            /* 内容区域最大宽度 */
+    --border-radius: 8px;          /* 统一圆角 */
+    --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 卡片阴影 */
+    --transition: all 0.3s ease;   /* 统一过渡动画 */
+}
+
+/* ===== 2. CSS Reset & 基础排版 ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;  /* 将padding和border计入元素总宽高，更方便布局计算 */
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth; /* 平滑滚动，用于锚点导航 */
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;  /* 行高 1.6 倍，提升中文可读性 */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 链接基础样式 */
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+a:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+}
+
+/* 图片自适应 */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== 3. 站点导航栏 ===== */
+.site-header {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--spacing-md) 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;  /* 确保导航栏在滚动时始终在最上方 */
+}
+
+.header-inner {
+    max-width: none;
+    margin: 0;
+    padding: 0 clamp(16px, 4vw, 40px);
+    display: flex;
+    justify-content: space-between; /* 左右两端对齐 */
+    align-items: center;
+}
+
+/* 网站标题/Logo */
+.site-brand {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-white);
+    letter-spacing: 1px;
+}
+.site-brand a {
+    color: var(--color-white);
+    text-decoration: none;
+}
+.site-brand a:hover {
+    color: var(--color-accent);
+}
+
+/* 导航链接列表 */
+.site-nav {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.site-nav a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+.site-nav a:hover {
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+}
+
+/* 导航栏中的用户名显示 */
+.nav-username {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: var(--font-size-sm);
+    margin-right: var(--spacing-sm);
+}
+
+/* 退出按钮特殊样式 */
+.nav-logout {
+    color: #e74c3c !important;
+}
+.nav-logout:hover {
+    background: rgba(231, 76, 60, 0.2) !important;
+}
+
+/* ===== 3b. 布局切换按钮 ===== */
+.layout-switcher-li {
+    display: flex;
+    align-items: center;
+}
+
+.layout-switcher-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: var(--spacing-xs) 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: var(--font-size-sm);
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    line-height: 1.5;
+}
+
+.layout-switcher-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.layout-switcher-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.layout-icon {
+    display: inline-block;
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.layout-label {
+    font-weight: 500;
+}
+
+/* ===== 4. 主内容区容器 ===== */
+.site-main {
+    flex: 1;  /* 让main区域撑满剩余空间，将footer推到底部 */
+    max-width: var(--max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+/* ===== 4b. 布局模式切换 ===== */
+
+/*
+ * 布局类设置在 <body> 上，通过 JS 动态切换。
+ * 仅影响 .site-main 内部卡片的排列方式。
+ */
+
+/* --- 默认布局（单栏堆叠）--- */
+body.layout-default .site-main {
+    max-width: var(--max-width);  /* 900px */
+}
+
+/* --- 双栏布局 --- */
+body.layout-dual .site-main {
+    max-width: 1200px;
+    column-count: 2;
+    column-gap: var(--spacing-lg);
+}
+
+body.layout-dual .site-main > .card,
+body.layout-dual .site-main > .profile-hero {
+    break-inside: avoid;
+    margin-bottom: var(--spacing-lg);
+}
+
+body.layout-dual .projects-grid .project-card {
+    break-inside: auto;
+}
+
+/* --- 瀑布流布局（CSS columns masonry）--- */
+body.layout-waterfall .site-main {
+    max-width: 1200px;
+    column-count: 3;
+    column-gap: var(--spacing-md);
+}
+
+body.layout-waterfall .site-main > .card,
+body.layout-waterfall .site-main > .profile-hero {
+    break-inside: avoid;
+    margin-bottom: var(--spacing-md);
+}
+
+body.layout-waterfall .projects-grid .project-card {
+    break-inside: auto;
+}
+
+/* 瀑布流中项目网格恢复为块级，避免嵌套 grid 破坏 masonry 效果 */
+body.layout-waterfall .projects-grid {
+    display: block;
+}
+body.layout-waterfall .project-card {
+    margin-bottom: var(--spacing-md);
+}
+
+/* ===== 5. 页脚 ===== */
+.site-footer {
+    background: var(--color-primary);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: var(--spacing-md) 0;
+    font-size: var(--font-size-sm);
+    margin-top: auto;  /* 配合 flex 布局将 footer 推到底部 */
+}
+
+/* ===== 6. 卡片组件（可复用） ===== */
+.card {
+    background: var(--color-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+}
+
+.card-title {
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--color-accent);
+    /* border-bottom 作为标题下装饰线 */
+}
+
+/* ===== 7. 个人简介 Hero 区域 ===== */
+.profile-hero {
+    text-align: center;
+    padding: var(--spacing-2xl) 0 var(--spacing-xl);
+}
+
+/* 头像样式 */
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;  /* 圆形头像 */
+    object-fit: cover;   /* 保持图片比例裁剪 */
+    border: 4px solid var(--color-white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: var(--spacing-md);
+    background: var(--color-bg);  /* 无头像时的占位背景色 */
+}
+
+/* 没有头像图片时，用首字代替 */
+.profile-avatar-placeholder {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+    border: 4px solid var(--color-white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 姓名 */
+.profile-name {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+/* 头衔/职位 */
+.profile-title {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-light);
+    font-weight: 400;
+    margin-bottom: var(--spacing-md);
+}
+
+/* 联系图标行 */
+.profile-contact {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    margin-top: var(--spacing-md);
+}
+
+.profile-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+.profile-contact a:hover {
+    color: var(--color-accent);
+    background: rgba(52, 152, 219, 0.08);
+    text-decoration: none;
+}
+
+/* 意向岗位高亮徽章（Hero区域，突出显示求职方向） */
+.profile-intended-position {
+    display: inline-block;
+    margin-top: var(--spacing-sm);
+    padding: 6px 20px;
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: #fff;
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* 基本信息标签行（Hero区域，灰色小标签展示性别/年龄/常住地等） */
+.profile-basic-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+    justify-content: center;
+}
+
+.basic-info-tag {
+    display: inline-block;
+    padding: 2px 12px;
+    background: var(--color-bg);
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+/* ===== 8. 技能标签 ===== */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.skill-tag {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-white);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: 20px;  /* 胶囊形状 */
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    transition: var(--transition);
+}
+.skill-tag:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);  /* 悬停时微移，增加交互感 */
+}
+
+/* ===== 9. 经历/教育 时间线样式 ===== */
+.timeline-item {
+    position: relative;
+    padding-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border-left: 2px solid var(--color-border);  /* 左侧时间线 */
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    background: var(--color-accent);
+    border-radius: 50%;  /* 时间线上的圆点 */
+    border: 2px solid var(--color-white);
+    box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.timeline-title {
+    font-weight: 600;
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.timeline-meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+}
+
+.timeline-content {
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+/* ===== 10. 按钮组件 ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* 主要按钮 — 蓝色 */
+.btn-primary {
+    background: var(--color-accent);
+    color: var(--color-white);
+}
+.btn-primary:hover {
+    background: var(--color-accent-hover);
+    text-decoration: none;
+    color: var(--color-white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+/* 次要按钮 — 灰色 */
+.btn-secondary {
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+.btn-secondary:hover {
+    background: var(--color-border);
+    text-decoration: none;
+    color: var(--color-text);
+}
+
+/* 危险按钮 — 红色（删除操作） */
+.btn-danger {
+    background: var(--color-error);
+    color: var(--color-white);
+}
+.btn-danger:hover {
+    background: #c0392b;
+    text-decoration: none;
+    color: var(--color-white);
+}
+
+/* 小按钮 */
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 13px;
+}
+
+/* 按钮链接 — 看起来像链接的按钮 */
+.btn-link {
+    background: none;
+    color: var(--color-accent);
+    padding: 4px 8px;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+}
+.btn-link:hover {
+    text-decoration: underline;
+    color: var(--color-accent-hover);
+}
+
+/* ===== 11. 表单组件 ===== */
+
+/* 表单分组 — 每个字段一个 form-group */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* 表单标签 */
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+/* 输入框、文本域、下拉框统一样式 */
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: var(--font-size-base);
+    font-family: var(--font-family);
+    color: var(--color-text);
+    background: var(--color-white);
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    /* 获取焦点时高亮边框 + 发光效果 */
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+/* 文本域不允许随意调整大小（避免破坏布局） */
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* 禁用状态的输入框 */
+.form-control:disabled {
+    background: var(--color-bg);
+    cursor: not-allowed;
+}
+
+/* 帮助文本/提示 */
+.form-help {
+    font-size: 12px;
+    color: var(--color-text-light);
+    margin-top: var(--spacing-xs);
+}
+
+/* ===== 12. 登录/注册页面 ===== */
+.auth-container {
+    max-width: 420px;
+    margin: var(--spacing-2xl) auto;
+}
+
+.auth-card {
+    background: var(--color-white);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    padding: var(--spacing-2xl);
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+/* ===== 13. 消息提示（Alert） ===== */
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: var(--spacing-md);
+    border-left: 4px solid;
+    font-size: var(--font-size-sm);
+    animation: fadeIn 0.3s ease;
+}
+
+/* 成功消息 — 绿色 */
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #28a745;
+}
+
+/* 错误消息 — 红色 */
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #dc3545;
+}
+
+/* 信息消息 — 蓝色 */
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border-color: #17a2b8;
+}
+
+/* 淡入动画 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 14. 管理面板 ===== */
+
+/* 仪表盘概览卡 */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.stat-card {
+    background: var(--color-white);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    text-align: center;
+    box-shadow: var(--box-shadow);
+}
+
+.stat-number {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin-top: var(--spacing-xs);
+}
+
+/* 快速操作按钮组 */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* ===== 15. 表格样式（用户管理等） ===== */
+.table-container {
+    overflow-x: auto;  /* 小屏幕下水平滚动 */
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;  /* 合并边框，使表格更紧凑 */
+    font-size: var(--font-size-sm);
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* 表头样式 */
+.data-table thead th {
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 隔行变色 — 提升可读性 */
+.data-table tbody tr:nth-child(even) {
+    background: rgba(236, 240, 241, 0.5);
+}
+
+/* 鼠标悬停行高亮 */
+.data-table tbody tr:hover {
+    background: rgba(52, 152, 219, 0.08);
+}
+
+/* ===== 16. 编辑按钮（浮在卡片右上角） ===== */
+.edit-float-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 90;
+    background: var(--color-accent);
+    color: var(--color-white);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(52, 152, 219, 0.4);
+    transition: var(--transition);
+    font-size: 24px;
+}
+.edit-float-btn:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+    text-decoration: none;
+    color: var(--color-white);
+}
+
+/* ===== 17. 空状态 ===== */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    color: var(--color-text-light);
+}
+
+.empty-state .icon {
+    font-size: 48px;
+    margin-bottom: var(--spacing-md);
+}
+
+/* ===== 18. 头像上传组件 ===== */
+
+/* 头像上传整体区域 */
+.avatar-upload-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* 头像预览容器 —— 居中展示 */
+.avatar-preview-container {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    position: relative;
+}
+
+/* 已上传头像图片预览 */
+.avatar-preview-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--color-white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: var(--color-bg);
+}
+
+/* 无头像时的占位符（首字） */
+.avatar-preview-placeholder-inline {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 4px solid var(--color-white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 上传控件行 */
+.avatar-upload-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+/* 上传按钮光标样式 */
+.avatar-upload-btn {
+    cursor: pointer;
+}
+
+/* 显示已选文件名的文字 */
+#avatar-file-name {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===== 19. 辅助工具类 ===== */
+.text-center { text-align: center; }
+.text-muted  { color: var(--color-text-light); }
+.text-danger { color: var(--color-error); }
+.mt-1 { margin-top: var(--spacing-sm); }
+.mt-2 { margin-top: var(--spacing-md); }
+.mt-3 { margin-top: var(--spacing-lg); }
+.mt-4 { margin-top: var(--spacing-xl); }
+.mb-1 { margin-bottom: var(--spacing-sm); }
+.mb-2 { margin-bottom: var(--spacing-md); }
+.mb-3 { margin-bottom: var(--spacing-lg); }
+.hidden  { display: none !important; }
+
+/* ===== 22. 左下角浮动气泡（求职状态 + 微信二维码） ===== */
+.floating-corner {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 求职状态浮动气泡 */
+.floating-job-status {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    cursor: default;
+    transition: transform var(--transition);
+    white-space: nowrap;
+}
+.floating-job-status:hover {
+    transform: scale(1.05);
+}
+
+/* 可实习 —— 绿色调 */
+.job-status-internship {
+    background: #d4edda;
+    color: #155724;
+    border: 2px solid #28a745;
+}
+/* 全职求职中 —— 蓝色调 */
+.job-status-seeking {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 2px solid #17a2b8;
+}
+/* 暂不看机会 —— 灰色调 */
+.job-status-not-looking {
+    background: #e2e3e5;
+    color: #383d41;
+    border: 2px solid #6c757d;
+}
+
+/* 微信二维码浮动卡片 */
+.floating-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.floating-qr img {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    transition: transform var(--transition);
+    object-fit: cover;
+}
+.floating-qr img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+.floating-qr-label {
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 0.5px;
+}
+
+/* 右上角浮动气泡：简历预览 + 下载 */
+.floating-corner-topright {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.floating-resume-btn {
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    transition: transform var(--transition), box-shadow var(--transition);
+    white-space: nowrap;
+}
+.floating-resume-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* 预览按钮 —— 蓝色调 */
+.floating-resume-preview {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 2px solid #17a2b8;
+}
+
+/* 下载按钮 —— 绿色调 */
+.floating-resume-download {
+    background: #d4edda;
+    color: #155724;
+    border: 2px solid #28a745;
+}
+
+/* 编辑页中的二维码预览容器（复用头像上传的结构模式） */
+.qr-preview-container {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+.qr-preview-img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+}
+
+/* ===== 24. 奖项/证书展示网格 ===== */
+/* 使用 CSS Grid 自适应卡片布局，竞赛获奖、课程项目等以卡片形式展示 */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+.project-card {
+    background: var(--color-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+.project-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+.project-card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+.project-card-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: var(--spacing-md);
+}
+/* 图片缩略图（项目卡片内，自适应宽度） */
+.project-card-thumb {
+    margin-bottom: var(--spacing-sm);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.project-card-thumb a {
+    display: block;
+}
+.project-card-thumb img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition);
+}
+.project-card-thumb img:hover {
+    transform: scale(1.03);
+}
+
+/* ===== 非图片文件：放大 emoji + 居中大块布局，视觉上与图片缩略图接近 ===== */
+.project-card-file-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    margin: var(--spacing-sm) 0;
+}
+.project-card-file-block .file-block-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    background: var(--color-bg);
+    border: 2px dashed var(--color-border);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all var(--transition);
+    width: 100%;
+    min-height: 140px;
+}
+.project-card-file-block .file-block-link:hover {
+    border-color: var(--color-accent);
+    background: rgba(37, 99, 235, 0.04);
+    text-decoration: none;
+}
+.project-card-file-block .file-block-icon {
+    font-size: 52px;
+    line-height: 1;
+    transition: transform var(--transition);
+}
+.project-card-file-block .file-block-link:hover .file-block-icon {
+    transform: scale(1.15);
+}
+.project-card-file-block .file-block-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+    text-align: center;
+    word-break: break-all;
+    line-height: 1.4;
+}
+/* 没有项目时的空状态占位 */
+.projects-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: var(--spacing-2xl);
+    color: var(--color-text-light);
+}
+
+/* ===== 20. 响应式布局 — 屏幕宽度 <= 768px ===== */
+@media (max-width: 768px) {
+    :root {
+        --font-size-base: 15px;
+        --font-size-2xl: 26px;
+        --spacing-xl: 24px;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        padding: 0 clamp(12px, 3vw, 20px);
+    }
+
+    .site-nav {
+        gap: var(--spacing-md);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile-hero {
+        padding: var(--spacing-xl) 0;
+    }
+
+    .profile-avatar,
+    .profile-avatar-placeholder {
+        width: 110px;
+        height: 110px;
+    }
+
+    .card {
+        padding: var(--spacing-md);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .auth-card {
+        padding: var(--spacing-lg);
+    }
+
+    .edit-float-btn {
+        width: 48px;
+        height: 48px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 20px;
+    }
+
+    /* 移动端表格可用卡片式替代 */
+    .data-table thead {
+        display: none;  /* 隐藏表头 */
+    }
+
+    .data-table tbody tr {
+        display: block;
+        margin-bottom: var(--spacing-md);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius);
+    }
+
+    .data-table tbody td {
+        display: block;
+        text-align: right;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    /* 用伪元素显示字段名 */
+    .data-table tbody td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    /* 移动端：项目网格改为单列 */
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 移动端：缩略图降低最大高度 */
+    .project-card-thumb img {
+        max-height: 160px;
+    }
+
+    /* 移动端：浮动气泡缩小 */
+    .floating-corner {
+        bottom: 16px;
+        left: 12px;
+        gap: 8px;
+    }
+    .floating-job-status {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+    .floating-qr img {
+        width: 64px;
+        height: 64px;
+    }
+
+    /* 移动端：右上角浮动气泡缩小 */
+    .floating-corner-topright {
+        top: 65px;
+        right: 8px;
+        gap: 5px;
+    }
+    .floating-resume-btn {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    /* ===== 移动端：多栏布局全部回退为单栏 ===== */
+    body.layout-dual .site-main,
+    body.layout-waterfall .site-main {
+        column-count: 1;
+        max-width: 100%;
+    }
+
+    /* 移动端隐藏布局切换文字标签，仅保留图标 */
+    .layout-label {
+        display: none;
+    }
+    .layout-switcher-btn {
+        padding: var(--spacing-xs) 8px;
+    }
+}
+
+/* ===== 21. 打印样式（HR 可能需要打印简历） ===== */
+@media print {
+    .site-header,
+    .site-footer,
+    .edit-float-btn,
+    .floating-corner,
+    .floating-corner-topright,
+    .action-buttons,
+    .btn,
+    .layout-switcher-li {
+        display: none !important;  /* 打印时隐藏导航、按钮等交互元素 */
+    }
+
+    /* 强制以默认单栏布局打印，忽略当前视图模式 */
+    body.layout-dual .site-main,
+    body.layout-waterfall .site-main {
+        column-count: 1 !important;
+        grid-template-columns: 1fr !important;
+        display: block !important;
+        max-width: 100% !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;  /* 避免卡片内容跨页断裂 */
+    }
+}
+

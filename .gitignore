@@ -1,0 +1,24 @@
+# Claude Code local settings
+.claude/
+
+# Database credentials (use database.example.php as template)
+config/database.php
+
+# User uploads (keep directory structure)
+uploads/avatars/*
+uploads/projects/*
+uploads/qrcodes/*
+uploads/resumes/*
+!uploads/avatars/.htaccess
+!uploads/projects/.htaccess
+!uploads/qrcodes/.htaccess
+!uploads/resumes/.htaccess
+!uploads/**/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
