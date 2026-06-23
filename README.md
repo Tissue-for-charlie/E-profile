@@ -379,11 +379,6 @@ http://localhost/sql/setup.php
 | `http://localhost/register.php` | 用户注册 |
 | `http://localhost/admin/dashboard.php` | 管理控制面板（需登录） |
 
-### 默认管理员账户
-
-| 用户名 | 密码 |
-|--------|------|
-| `admin` | `admin123` |
 
 > ⚠️ **安全提示**：首次登录后请立即修改默认密码！初始化完成后建议删除 `sql/setup.php` 文件，防止被恶意调用。
 
