@@ -23,7 +23,7 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 
 // 如果用户已经登录，直接跳转到首页（无需重复登录）
-if (isLoggedIn()) {
+if (isLoggedIn() && !isset($_GET['force'])) {
     header('Location: /index.php');
     exit;
 }
@@ -90,7 +90,7 @@ require_once __DIR__ . '/includes/header.php';
         <!-- 底部链接：跳转到注册页面 -->
         <div class="auth-footer">
             还没有账户？
-            <a href="/register.php">立即注册</a>
+            <a href="/register.php?force=1">立即注册</a>
             &nbsp;|&nbsp;
             <a href="/index.php">返回首页</a>
         </div>

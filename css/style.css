@@ -1228,6 +1228,283 @@ table.data-table {
     }
 }
 
+/* ===== 21. 增强移动端响应式布局 ===== */
+
+/* 超小屏幕（手机竖屏）：480px 及以下 */
+@media (max-width: 480px) {
+    :root {
+        --font-size-base: 14px;
+        --font-size-2xl: 22px;
+        --spacing-lg: 16px;
+        --spacing-xl: 20px;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        gap: 6px;
+        padding: 0 10px;
+    }
+
+    .site-header {
+        padding: 8px 0;
+    }
+
+    .site-nav {
+        gap: 6px;
+        font-size: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .site-nav a {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+    .nav-username {
+        font-size: 12px;
+    }
+
+    .site-brand {
+        font-size: 15px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+    .stat-number {
+        font-size: 20px;
+    }
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+    .card-title {
+        font-size: 16px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .action-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .admin-container {
+        max-width: 100% !important;
+        padding: 10px !important;
+    }
+
+    .form-control {
+        font-size: 16px; /* 防止 iOS 自动缩放 */
+        padding: 10px 12px;
+    }
+
+    .profile-hero {
+        padding: 16px 0;
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .profile-avatar,
+    .profile-avatar-placeholder {
+        width: 80px;
+        height: 80px;
+    }
+
+    .profile-name {
+        font-size: 20px;
+    }
+    .profile-title {
+        font-size: 13px;
+    }
+
+    .auth-card {
+        padding: 16px;
+        margin: 10px;
+        width: auto;
+    }
+    .auth-card h1 {
+        font-size: 18px;
+    }
+
+    .data-table tbody td {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+    .data-table tbody td::before {
+        font-size: 12px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .project-card {
+        padding: 12px;
+    }
+    .project-card-title {
+        font-size: 15px;
+    }
+    .project-card-thumb img {
+        max-height: 140px;
+    }
+
+    .tab-btn {
+        font-size: 12px !important;
+        padding: 6px 10px !important;
+    }
+
+    .floating-corner {
+        bottom: 12px;
+        left: 8px;
+        gap: 6px;
+    }
+    .floating-job-status {
+        padding: 4px 10px;
+        font-size: 11px;
+    }
+    .floating-qr img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .floating-corner-topright {
+        top: 60px;
+        right: 6px;
+        gap: 4px;
+    }
+    .floating-resume-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    .edit-float-btn {
+        width: 42px;
+        height: 42px;
+        bottom: 14px;
+        right: 14px;
+        font-size: 18px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+    h2 {
+        font-size: 17px;
+    }
+
+    .layout-label {
+        display: none;
+    }
+    .layout-switcher-btn {
+        padding: 2px 6px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    /* 表格内操作按钮保持紧凑（不扩展到全宽） */
+    .btn-sm,
+    .table-actions .btn-sm,
+    td .btn-sm {
+        width: auto !important;
+        padding: 4px 10px !important;
+        font-size: 12px !important;
+        display: inline-block !important;
+    }
+
+    /* 管理表（admin-table）移动端卡片式适配 */
+    .admin-table thead {
+        display: none;
+    }
+    .admin-table tbody tr {
+        display: block;
+        margin-bottom: 12px;
+        border: 1px solid #dcdde1;
+        border-radius: 8px;
+        padding: 8px;
+    }
+    .admin-table tbody td {
+        display: block;
+        text-align: right;
+        padding: 6px 10px;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+    }
+    .admin-table tbody td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    .admin-table tbody td:last-child {
+        border-bottom: none;
+    }
+    /* 编辑简介底部操作按钮 - 紧凑行排列 */
+    .form-group[style*="flex"] > .btn,
+    .form-group[style*="flex"] .btn {
+        width: auto !important;
+        padding: 6px 14px !important;
+        font-size: 13px !important;
+        flex: 0 1 auto !important;
+    }
+}
+
+/* 中屏（平板/手机横屏）：768px 增强 */
+@media (max-width: 768px) {
+    .action-buttons .btn {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    .admin-container {
+        max-width: 100% !important;
+        padding: 15px !important;
+    }
+
+    .profile-hero {
+        text-align: center;
+    }
+
+    .form-control {
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .project-card-thumb img {
+        max-height: 180px;
+    }
+    /* 统一 admin-container 宽度与管理用户卡片等大 */
+    .admin-container {
+        max-width: none !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+
 /* ===== 21. 打印样式（HR 可能需要打印简历） ===== */
 @media print {
     .site-header,

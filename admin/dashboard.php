@@ -147,10 +147,7 @@ require_once __DIR__ . '/../includes/header.php';
 
         <?php if (isAdmin()): ?>
             <!-- 以下按钮仅管理员可见 -->
-            <a href="/admin/manage_users.php" class="btn btn-secondary">
-                👥 管理用户
-            </a>
-            <a href="/admin/manage_projects.php" class="btn btn-secondary">
+<a href="/admin/manage_projects.php" class="btn btn-secondary">
                 🏆 管理奖项/证书
             </a>
             <a href="/admin/manage_resumes.php" class="btn btn-secondary">
@@ -164,16 +161,38 @@ require_once __DIR__ . '/../includes/header.php';
         </a>
 
         <!-- 返回登录/注册 -->
-        <a href="/login.php" class="btn btn-secondary">
+        <a href="/login.php?force=1" class="btn btn-secondary">
             🔐 登录页
         </a>
     </div>
 </div>
 
+
+<!-- ===== 系统管理 ===== -->
+<div class="card">
+    <h2 class="card-title">🔧 系统管理</h2>
+    <div class="action-buttons">
+        <?php if (isAdmin()): ?>
+            <a href="/admin/manage_users.php" class="btn btn-secondary">
+                👥 管理用户
+            </a>
+        
+            <a href="/admin/system_logs.php" class="btn btn-secondary">
+                📊 系统日志
+            </a>
+                    <a href="/admin/change_password.php" class="btn btn-secondary">
+                🔑 修改密码
+            </a>
+            <a href="/admin/clean_logs.php" class="btn btn-secondary">
+                🗑️ 日志清理
+            </a>
+        <?php endif; ?>
+    </div>
+</div>
+</div>
 <!-- ===== 资料状态详情 ===== -->
 <div class="card">
     <h2 class="card-title">📋 资料填写状态</h2>
-
     <?php if ($completeness < 100): ?>
         <p class="text-muted mb-2">
             ⚠️ 您的个人简介资料尚未填写完整。

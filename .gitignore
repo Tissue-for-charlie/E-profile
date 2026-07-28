@@ -19,6 +19,15 @@ uploads/resumes/*
 .vscode/
 .idea/
 
+# AI agent tooling
+.serena/
+.workbuddy/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
 # OS
 .DS_Store
 Thumbs.db

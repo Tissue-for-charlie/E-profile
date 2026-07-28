@@ -20,6 +20,7 @@
 
 // 启动会话（session.php 会检查避免重复 start）
 require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/auth.php';
 
 // ===== 步骤 1: 清空 SESSION 全局数组 =====
 // $_SESSION = [] 清空所有 session 变量
