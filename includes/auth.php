@@ -269,3 +269,58 @@ function getFlashMessage()
     }
     return null;
 }
+
+// ===== 6. 登录日志记录 =====
+
+/**
+ * 记录登录尝试到数据库
+ *
+ * @param string $username  尝试登录的用户名
+ * @param bool   $success   是否成功
+ */
+function logLoginAttempt($username, $success)
+{
+    require_once __DIR__ . '/../config/database.php';
+    $conn = getDBConnection();
+
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    $ua = substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 500);
+
+    $stmt = mysqli_prepare($conn,
+        "INSERT INTO login_log (username, ip_address, success, user_agent) VALUES (?, ?, ?, ?)"
+    );
+    $s = $success ? 1 : 0;
+    mysqli_stmt_bind_param($stmt, 'ssis', $username, $ip, $s, $ua);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+}
+
+// ===== 7. 操作日志记录 =====
+
+/**
+ * 记录管理员关键操作
+ *
+ * @param string $action      操作类型: update_profile, add_project, edit_project, delete_project, upload_resume, toggle_active, delete_resume, toggle_role, delete_user
+ * @param string $target_type 操作对象类型: profile, project, resume, user
+ * @param int|null $target_id 操作对象ID
+ * @param string $details     操作详情
+ */
+function logAdminAction($action, $target_type = '', $target_id = null, $details = '')
+{
+    require_once __DIR__ . '/../config/database.php';
+    $conn = getDBConnection();
+
+    $user_id = $_SESSION['user_id'] ?? 0;
+    $username = $_SESSION['username'] ?? 'unknown';
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+
+    $stmt = mysqli_prepare($conn,
+        "INSERT INTO operation_log (user_id, username, action, target_type, target_id, details, ip_address)
+         VALUES (?, ?, ?, ?, ?, ?, ?)"
+    );
+    mysqli_stmt_bind_param($stmt, 'isssiss', $user_id, $username, $action, $target_type, $target_id, $details, $ip);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+}

@@ -1,4 +1,4 @@
-<?php
+<
 /**
  * ============================================================
  * 文件名: save_profile.php
@@ -174,6 +174,11 @@ if (isset($_FILES['avatar']) && $_FILES['avatar']['error'] === UPLOAD_ERR_OK) {
 }
 
 // ===== 微信二维码上传处理 =====
+// Record avatar change
+if ($remove_avatar || (isset($_FILES['avatar']) && $_FILES['avatar']['error'] === UPLOAD_ERR_OK)) {
+    logAdminAction('avatar_upload', 'profile', $user_id, $remove_avatar ? 'remove_avatar' : 'change_avatar');
+}
+
 // 完全复用头像上传的处理模式：MIME验证 → 大小检查 → 目录创建 → 唯一文件名 → 移动文件 → 清理旧文件
 $wechat_qr_url    = trim($_POST['current_wechat_qr'] ?? '');
 $remove_wechat_qr = isset($_POST['remove_wechat_qr']) && $_POST['remove_wechat_qr'] === '1';
@@ -336,6 +341,7 @@ if (mysqli_stmt_execute($stmt_profile)) {
 if ($users_affected > 0 || $profile_updated) {
     $_SESSION['full_name'] = $full_name;
     setFlashMessage('success', '✅ 个人简介已保存成功！');
+    logAdminAction('update_profile', 'profile', null, 'edit');
 } else {
     setFlashMessage('info', '内容未发生变化，无需保存。');
 }

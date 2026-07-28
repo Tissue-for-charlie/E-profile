@@ -103,6 +103,8 @@ CREATE TABLE `users` (
   `major` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '专业',
   `intended_position` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '意向岗位（公开页突出显示）',
   `political_status` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '政治面貌',
+  `security_question` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '密保问题',
+  `security_answer` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '' COMMENT '密保答案（哈希）',
   `avatar_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -115,3 +117,40 @@ INSERT INTO `users` (`id`, `username`, `password`, `role`, `full_name`, `title`,
 ('4', 'user2', '$2y$10$ItlMOW5swaSn8ddm7eeASeipoCUWuVEO6xW7BUyvl0vGu0mTKx8IO', 'user', '小明', '11', '', NULL, '', '', '', '', '', '2026-06-15 17:58:11');
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+-- ------------------------------------------------------------
+-- 表 `login_log` - 登录日志
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS `login_log`;
+CREATE TABLE `login_log` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL COMMENT '尝试登录的用户名',
+  `ip_address` varchar(45) NOT NULL COMMENT '来源IP',
+  `success` tinyint(1) NOT NULL DEFAULT 0 COMMENT '是否成功: 1成功, 0失败',
+  `user_agent` varchar(500) DEFAULT '' COMMENT '浏览器UA',
+  `attempt_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '尝试时间',
+  PRIMARY KEY (`id`),
+  KEY `username` (`username`),
+  KEY `ip_address` (`ip_address`),
+  KEY `attempt_time` (`attempt_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='登录尝试日志，用于监控暴力破解';
+
+-- ------------------------------------------------------------
+-- 表 `operation_log` - 管理员操作日志
+-- ------------------------------------------------------------
+DROP TABLE IF EXISTS `operation_log`;
+CREATE TABLE `operation_log` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL COMMENT '操作者ID',
+  `username` varchar(50) NOT NULL COMMENT '操作者用户名',
+  `action` varchar(50) NOT NULL COMMENT '操作类型: update_profile, add_project, edit_project, delete_project, upload_resume, toggle_active, delete_resume, toggle_role, delete_user',
+  `target_type` varchar(50) DEFAULT '' COMMENT '操作对象: profile, project, resume, user',
+  `target_id` int(11) DEFAULT NULL COMMENT '操作对象ID',
+  `details` text COLLATE utf8mb4_unicode_ci COMMENT '操作详情',
+  `ip_address` varchar(45) DEFAULT '' COMMENT '操作者IP',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`),
+  KEY `action` (`action`),
+  KEY `created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='管理员操作日志，记录所有关键操作';

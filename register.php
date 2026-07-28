@@ -23,7 +23,7 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 
 // 已登录用户不需要注册，直接跳转首页
-if (isLoggedIn()) {
+if (isLoggedIn() && !isset($_GET['force'])) {
     header('Location: /index.php');
     exit;
 }
@@ -107,18 +107,46 @@ require_once __DIR__ . '/includes/header.php';
                 >
             </div>
 
+            <!-- 密保问题（用于找回密码） -->
+            <div class="form-group">
+                <label for="security_question">密保问题 <span class="text-danger">*</span></label>
+                <select id="security_question" name="security_question" class="form-control" required>
+                    <option value="">-- 请选择密保问题 --</option>
+                    <option value="你就读的第一所小学叫什么？">你就读的第一所小学叫什么？</option>
+                    <option value="你的母亲的姓名是？">你的母亲的姓名是？</option>
+                    <option value="你最喜欢的老师叫什么？">你最喜欢的老师叫什么？</option>
+                    <option value="你的出生城市是？">你的出生城市是？</option>
+                    <option value="你的第一只宠物的名字是？">你的第一只宠物的名字是？</option>
+                    <option value="你高中最好的朋友叫什么？">你高中最好的朋友叫什么？</option>
+                </select>
+                <div class="form-help">用于忘记密码时验证身份，请牢记答案</div>
+            </div>
             <!-- 提交按钮 -->
+            <div class="form-group">
+                <label for="security_answer">密保答案 <span class="text-danger">*</span></label>
+                <input
+                    type="text"
+                    id="security_answer"
+                    name="security_answer"
+                    class="form-control"
+                    placeholder="请输入您的密保答案"
+                    required
+                    maxlength="100"
+                >
+                <div class="form-help">请填写真实答案，区分大小写</div>
+            </div>
             <div class="form-group" style="margin-top: 24px;">
                 <button type="submit" class="btn btn-primary" style="width: 100%;">
                     注 册
                 </button>
-            </div>
+                 
+       </div>
         </form>
 
         <!-- 底部链接 -->
         <div class="auth-footer">
             已有账户？
-            <a href="/login.php">立即登录</a>
+            <a href="/login.php?force=1">立即登录</a>
             &nbsp;|&nbsp;
             <a href="/index.php">返回首页</a>
         </div>

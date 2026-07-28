@@ -128,6 +128,8 @@ $is_active = $is_first ? 1 : 0;  // 如果是第一个简历，自动设为当�
 mysqli_stmt_bind_param($stmt, 'issi', $user_id, $original_name, $file_path, $is_active);
 
 if (mysqli_stmt_execute($stmt)) {
+    logAdminAction('upload_resume', 'resume', null, $original_name);
+
     setFlashMessage('success', '✅ 简历"' . h($original_name) . '"已上传！' . ($is_active ? '已自动设为当前使用的版本。' : ''));
 } else {
     // 数据库写入失败，删除已上传的文件

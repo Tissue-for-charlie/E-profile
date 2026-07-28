@@ -74,7 +74,9 @@ if (isset($_POST['action']) && $_POST['action'] === 'delete' && $project_id > 0)
         $delete_stmt = mysqli_prepare($conn, "DELETE FROM projects WHERE id = ? AND user_id = ?");
         mysqli_stmt_bind_param($delete_stmt, 'ii', $project_id, $user_id);
         if (mysqli_stmt_execute($delete_stmt)) {
+            setFlashMessage('success', '项目已删除。'
             setFlashMessage('success', '项目已删除。');
+            logAdminAction('delete_project', 'project', $project_id, h($title));
         } else {
             setFlashMessage('error', '删除失败，请稍后重试。');
         }
@@ -255,6 +257,7 @@ if ($project_id > 0) {
 
     if (mysqli_stmt_execute($stmt)) {
         setFlashMessage('success', '✅ 项目"' . h($title) . '"已更新！');
+            logAdminAction('edit_project', 'project', $project_id, h($title));
     } else {
         setFlashMessage('error', '更新失败，请稍后重试。');
     }
@@ -271,6 +274,8 @@ if ($project_id > 0) {
 
     if (mysqli_stmt_execute($stmt)) {
         setFlashMessage('success', '✅ 新项目"' . h($title) . '"已添加！');
+            $new_project_id = mysqli_insert_id($conn);
+            logAdminAction('add_project', 'project', $new_project_id, h($title));
     } else {
         setFlashMessage('error', '添加失败，请稍后重试。');
     }

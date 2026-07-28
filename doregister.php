@@ -96,10 +96,13 @@ $password_hash = password_hash($password, PASSWORD_DEFAULT);
 // 新注册的用户角色固定为 'user'（普通用户，只读权限）
 // 只有管理员（admin）才能编辑内容
 $insert_stmt = mysqli_prepare($conn,
-    "INSERT INTO users (username, password, role, full_name)
-     VALUES (?, ?, 'user', ?)"
+    "INSERT INTO users (username, password, role, full_name, security_question, security_answer)
+     VALUES (?, ?, 'user', ?, ?, ?)"
 );
-mysqli_stmt_bind_param($insert_stmt, 'sss', $username, $password_hash, $full_name);
+$security_question = $_POST['security_question'] ?? '';
+$security_answer_raw = $_POST['security_answer'] ?? '';
+$security_answer_hash = password_hash($security_answer_raw, PASSWORD_DEFAULT);
+mysqli_stmt_bind_param($insert_stmt, 'sssss', $username, $password_hash, $full_name, $security_question, $security_answer_hash);
 
 if (mysqli_stmt_execute($insert_stmt)) {
     // 获取新插入用户的 ID
@@ -116,6 +119,7 @@ if (mysqli_stmt_execute($insert_stmt)) {
     mysqli_stmt_close($profile_stmt);
 
     // 注册成功提示
+    logAdminAction('register', 'user', $new_user_id, $username);
     setFlashMessage('success', '注册成功！请使用您的用户名和密码登录。');
 } else {
     // 插入失败（数据库错误）

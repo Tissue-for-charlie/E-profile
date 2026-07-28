@@ -56,6 +56,7 @@ if (isset($_GET['action']) && isset($_GET['id'])) {
         $act_stmt = mysqli_prepare($conn, "UPDATE resumes SET is_active = 1 WHERE id = ? AND user_id = ?");
         mysqli_stmt_bind_param($act_stmt, 'ii', $target_id, $user_id);
         if (mysqli_stmt_execute($act_stmt) && mysqli_stmt_affected_rows($act_stmt) > 0) {
+            logAdminAction('toggle_active', 'resume', $target_id, '切换简历');
             setFlashMessage('success', '已切换当前使用的简历版本。');
         }
         mysqli_stmt_close($act_stmt);
@@ -93,6 +94,7 @@ if (isset($_GET['action']) && isset($_GET['id'])) {
                 mysqli_stmt_close($auto_stmt);
             }
 
+            logAdminAction('delete_resume', 'resume', $target_id, h($resume['file_name']));
             setFlashMessage('success', '简历"' . h($resume['file_name']) . '"已删除。');
         }
     }

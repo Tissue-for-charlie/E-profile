@@ -82,6 +82,8 @@ if (isset($_GET['action']) && isset($_GET['id'])) {
                     mysqli_stmt_execute($update_stmt);
                     mysqli_stmt_close($update_stmt);
 
+                    logAdminAction("toggle_role", "user", $target_id, "切换角色为: " . $new_role . ", 用户名: " . h($target_user["username"]));
+
                     setFlashMessage('success',
                         '用户 "' . h($target_user['username']) . '" 的角色已切换为: ' . h($new_role)
                     );
@@ -116,6 +118,8 @@ if (isset($_GET['action']) && isset($_GET['id'])) {
                     mysqli_stmt_bind_param($delete_stmt, 'i', $target_id);
                     mysqli_stmt_execute($delete_stmt);
                     mysqli_stmt_close($delete_stmt);
+
+                    logAdminAction("delete_user", "user", $target_id, "删除用户: " . h($target_user["username"]));
 
                     setFlashMessage('success',
                         '用户 "' . h($target_user['username']) . '" 已被删除。'
